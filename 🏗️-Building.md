@@ -19,7 +19,8 @@ Built using the official command for building and submitting flathub apps,the el
 Uses the legacy RDNN
 
 ```bash
-flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir \
+flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub \
+--ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir \
 io.github.ellie_commons.jorts.yml
 ```
 
@@ -31,7 +32,8 @@ It can be installed alongside any other version, and is intended for spicy testi
 Uses the devel build flag
 
 ```bash
-flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir \
+flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub \
+--ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir \
 io.github.elly_code.jorts.devel.yml
 ```
 
@@ -96,9 +98,12 @@ ninja install
 io.github.elly_code.jorts
 ```
 
+you can also just run the binary in builddir
+
 # Snap?
 
 Idk how to do that, havent looked into it and not sure if worth it.
+
 
 
 # Appimage?
@@ -110,7 +115,17 @@ Idk how to do that, havent looked into it and not sure if worth it.
 
 Is there demand? I dont wanna bother with that...
 For packagers: A tweak would be to have Jorts create a data directory instead of using its root.
-You can remove the vala compiler windows flags in src/Services/Storage in check_datadir
+
+Jorts just checks whether DATA_DIR exists since in a fresh sandbox it isnt a given, then just dump into it with no regards (since it is expected it does not share the space with other apps) 
+
+Windows has a check in place, you can just remove the "#if WINDOWS"-"#endif" plumbing, and ensure Jorts create a folder with rdnn instead of just "Jorts" (there is no way to rebase between app-id on windows and other apps dont use rdnn anyway)
+
 
 # Mac OS?
 [An attempt has been made](https://github.com/elly-code/jorts/pull/115)
+
+The big hurdles are:
+- DBus isnt a thing on MacOS
+- Just like Windows, no LibPortal
+- CSS theming seems broken?
+- It apparently is crashy
