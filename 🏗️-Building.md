@@ -7,7 +7,8 @@ and run the following command:
 Built using the official command for building and submitting Appcenter apps, and using the elementary Platform from Appcenter
 
 ```bash
-flatpak-builder --force-clean --user --install-deps-from=appcenter --install builddir ./io.github.elly_code.jorts.yml
+flatpak-builder --force-clean --user --install-deps-from=appcenter --install builddir 
+./io.github.elly_code.jorts.yml
 ```
 
 
@@ -18,7 +19,8 @@ Built using the official command for building and submitting flathub apps,the el
 Uses the legacy RDNN
 
 ```bash
-flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir io.github.ellie_commons.jorts.yml
+flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir 
+io.github.ellie_commons.jorts.yml
 ```
 
 
