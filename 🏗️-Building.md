@@ -2,21 +2,31 @@
 Installation is as simple as installing the above, downloading and extracting the zip archive, changing to the new repo's directory,
 and run the following command:
 
-### On elementary OS, or with its appcenter remote installed
+# On elementary OS, or with its Appcenter remote installed
+
+Built using the official command for building and submitting Appcenter apps, and using the elementary Platform from Appcenter
 
 ```bash
 flatpak-builder --force-clean --user --install-deps-from=appcenter --install builddir ./io.github.elly_code.jorts.yml
 ```
 
 
-### On other systems:
+# On other systems:
+
+Built using the official command for building and submitting flathub apps,the elementary BaseApp to use Granite, and Gnome Platform
+
+Uses the legacy RDNN
 
 ```bash
 flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir io.github.ellie_commons.jorts.yml
 ```
 
 
-### The Devel version
+# The Devel version
+
+It can be installed alongside any other version, and is intended for spicy testing. The command and manifest are built for flathub, which is usually more modern than what elementary OS bundles. This allows to test for the bigger user base, and early-troubleshoot bugs in Gnome runtime, baseapp...
+
+Uses the devel build flag
 
 ```bash
 flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir io.github.elly_code.jorts.devel.yml
@@ -24,21 +34,27 @@ flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --insta
 
 
 
-### On Windows
+# On Windows
 
-First go on a Windows box, and install MSYS2
-Then run the "./windows/prep.sh" script. It will install all needed dependencies
-Then run "./windows/deploy.sh". It will:
+1. First go on a Windows box, 
+
+2. [and install MSYS2, which is some kind of linux subsystem thingie](https://www.msys2.org/)
+
+3. Then from the MSYS2 shell navigate to whatever folder you put the sources in, and cd into said folder
+
+4. run the "./windows/prep.sh" script. It will install all needed dependencies with Pacman
+
+5. Then run "./windows/deploy.sh". It will:
 * build the app. Meson includes the extra cruft for windows stuff
 * then compile it like grandma does when she cooks
 * then move it along with needed dependencies in the deploy
 * then create an NSIS script for an installer with everything
 * then create the installer
 
-The resulting Exe has everything bundled up in it, including uninstaller.
+6. The resulting exe has everything bundled up in it, including uninstaller.
 It is built so as to not need admin rights. You can distribute as is.
 
-### Without packaging
+# Without packaging
 
 Please make sure you have these dependencies first before building Jorts.
 
@@ -59,36 +75,39 @@ sudo apt install libgranite-7-common libjson-glib-1.0-0 libgee-0.8-2 meson libva
 It's recommended to create a clean build environment. Run `meson` to configure the build environment and then `ninja` to build
 "cd" into the source folder, then
 ```bash
-    meson builddir --prefix=/usr
+meson builddir --prefix=/usr
 ```
 ```bash
-    cd builddir
+cd builddir
 ```
 ```bash
-    ninja
+ninja
 ```
 
 To install, use `ninja install`, then execute with `io.github.elly_code.jorts`
 
 ```bash
-    ninja install
+ninja install
 ```
 ```bash
-    io.elly_code.jorts
+io.github.elly_code.jorts
 ```
 
+# Snap?
 
-### Appimage ?
-
-Idk how to do that yet sorry
-
+Idk how to do that, havent looked into it and not sure if worth it.
 
 
-### DEB/RPM/idkstuff
+# Appimage?
+
+Idk how to do that, havent looked into it and not sure if worth it.
+
+
+# DEB/RPM/idkstuff
 
 Is there demand? I dont wanna bother with that...
 For packagers: A tweak would be to have Jorts create a data directory instead of using its root.
 You can remove the vala compiler windows flags in src/Services/Storage in check_datadir
 
-
-
+# Mac OS?
+[An attempt has been made](https://github.com/elly-code/jorts/pull/115)
