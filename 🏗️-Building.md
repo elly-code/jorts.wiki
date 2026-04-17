@@ -5,17 +5,24 @@ and run the following command:
 ### On elementary OS, or with its appcenter remote installed
 
 ```bash
-flatpak-builder --force-clean --user --install-deps-from=appcenter --install builddir ./io.github.ellie_commons.jorts.yml
+flatpak-builder --force-clean --user --install-deps-from=appcenter --install builddir ./io.github.elly_code.jorts.yml
 ```
-
-If you feel spicy you can try io.github.ellie_commons.jorts.legacy.yml instead. It is pre-revival Jorts. It is half functional.
 
 
 ### On other systems:
 
 ```bash
-flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir io.github.ellie_commons.jorts.flathub.yml
+flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir io.github.ellie_commons.jorts.yml
 ```
+
+
+### The Devel version
+
+```bash
+flatpak run org.flatpak.Builder --force-clean --sandbox --user --install --install-deps-from=flathub --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ --repo=repo builddir io.github.elly_code.jorts.devel.yml
+```
+
+
 
 ### On Windows
 
@@ -31,9 +38,50 @@ Then run "./windows/deploy.sh". It will:
 The resulting Exe has everything bundled up in it, including uninstaller.
 It is built so as to not need admin rights. You can distribute as is.
 
+### Without packaging
+
+Please make sure you have these dependencies first before building Jorts.
+
+`libgranite-7-dev`
+`gtk+-4.0`
+`libjson-glib-dev`
+`libgee-0.8-dev`
+`libjson-glib`
+`meson`
+`libvala`
+
+As of the current date (18Feb2025), here are the package names to install:
+
+```bash
+sudo apt install libgranite-7-common libjson-glib-1.0-0 libgee-0.8-2 meson libvala-0.56-0
+```
+
+It's recommended to create a clean build environment. Run `meson` to configure the build environment and then `ninja` to build
+"cd" into the source folder, then
+```bash
+    meson builddir --prefix=/usr
+```
+```bash
+    cd builddir
+```
+```bash
+    ninja
+```
+
+To install, use `ninja install`, then execute with `io.github.elly_code.jorts`
+
+```bash
+    ninja install
+```
+```bash
+    io.elly_code.jorts
+```
+
+
 ### Appimage ?
 
 Idk how to do that yet sorry
+
 
 
 ### DEB/RPM/idkstuff
